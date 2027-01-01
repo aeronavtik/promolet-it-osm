@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negozi in Italia da OpenStreetMap: i dati della mappa di Promolet.it</title>
+<meta name="description" content="File JSON con supermercati e catene non alimentari di tutta Italia, ricavati ogni settimana da OpenStreetMap.">
+<link rel="canonical" href="https://aeronavtik.github.io/promolet-it-osm/">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;max-width:46rem;margin:0 auto;padding:2rem 1.2rem;overflow-wrap:break-word}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+a{color:#18794e}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid #ddd}
+dt{margin-top:.6rem}
+dd{margin:0}
+footer{margin-top:3rem;font-size:.9rem;color:#666}
+</style>
+</head>
+<body>
+<h1>Negozi in Italia da OpenStreetMap</h1>
+<p>Da Conad a OVS, in questi file ci sono i punti vendita delle catene presenti in Italia, così come li ha mappati la comunità di OpenStreetMap.
+Li usiamo per la <a href="https://promolet.it/negozi/">mappa dei negozi di Promolet.it</a>.</p>
+<p id="meta">I dati vengono estratti una volta alla settimana.</p>
+<h2>Serve una mano con gli orari</h2>
+<p>A inizio gennaio 2027 solo il 38% dei negozi aveva gli orari di apertura. Se conosci quelli di un negozio vicino a casa, puoi aggiungerli su
+<a href="https://www.openstreetmap.org/">OpenStreetMap</a>: compariranno qui con l’estrazione successiva. Lo stesso vale per i negozi chiusi o trasferiti.</p>
+<h2>Contenuto dei file</h2>
+<table>
+<tr><th>File</th><th>Cosa contiene</th></tr>
+<tr><td><a href="food.json"><code>food.json</code></a></td><td>supermercati, minimarket, grandi magazzini e centri commerciali</td></tr>
+<tr><td><a href="other.json"><code>other.json</code></a></td><td>casa e igiene, abbigliamento, elettronica, animali, fai da te, sport</td></tr>
+<tr><td><a href="places.json"><code>places.json</code></a></td><td>stazioni, municipi, mercati, ospedali, uffici postali, chiese e musei</td></tr>
+<tr><td><a href="meta.json"><code>meta.json</code></a></td><td>data dell’estrazione e numero di elementi</td></tr>
+</table>
+<p>Il formato è quello delle risposte di Overpass API. L’area coperta è quella delle 20 regioni; se a un negozio manca il comune, lo ricaviamo
+dai confini comunali.</p>
+<h2>A cosa servono</h2>
+<p><a href="https://promolet.it/">Promolet.it</a> raccoglie i volantini delle catene italiane. Sulla mappa trovi il negozio più vicino e, se sono stati inseriti, i suoi orari.</p>
+<p>Il codice è su GitHub: <a href="https://github.com/aeronavtik/promolet-it-osm">github.com/aeronavtik/promolet-it-osm</a>.</p>
+<footer>Dati © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a>, licenza ODbL.</footer>
+
+<script>
+fetch('meta.json').then(function (r) { return r.json(); }).then(function (m) {
+  var c = m.counts, n = function (x) { return x.toLocaleString('it-IT'); };
+  var D = new Date(m.generated).toLocaleDateString('it-IT'), F = n(c.food), O = n(c.other), P = n(c.places);
+  document.getElementById('meta').textContent = 'Ultima estrazione: ' + D + '. Supermercati e centri commerciali: ' + F + '; altri negozi: ' + O + '; punti di riferimento: ' + P + '.';
+}).catch(function () {});
+</script>
+</body>
+</html>
